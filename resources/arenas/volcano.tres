@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ArenaData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/arena_data.gd" id="1_a"]
+
+[resource]
+script = ExtResource("1_a")
+id = "volcano"
+display_name = "Magma Peak"
+description = "A rumbling volcano with rivers of lava."
+mechanic_text = "Lava burns anyone who sinks into it. Blasted cliffs collapse!"
+gravity = 600.0
+wind_max = 4.0
+lava_level = 840.0
+collapse = true
+terrain_style = "volcano"
+sky_top = Color(0.243, 0.039, 0.039, 1.000)
+sky_bottom = Color(1.000, 0.439, 0.263, 1.000)
+ground_top = Color(0.365, 0.251, 0.216, 1.000)
+ground_fill = Color(0.243, 0.153, 0.137, 1.000)
+ground_dark = Color(0.106, 0.059, 0.043, 1.000)
+accent = Color(1.000, 0.341, 0.133, 1.000)
+music = "battle"

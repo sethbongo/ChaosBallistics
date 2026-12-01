@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_data.gd" id="1_c"]
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="2_w"]
+
+[sub_resource type="Resource" id="Resource_weapon"]
+script = ExtResource("2_w")
+id = "candy_reactor"
+display_name = "Candy Reactor"
+description = "Unstable experimental candy core."
+damage = 28.0
+explosion_radius = 50.0
+knockback = 200.0
+crater_scale = 1.0
+trajectory_type = 0
+speed = 1000.0
+gravity_modifier = 1.0
+wind_factor = 1.0
+bounce_count = 0
+bounciness = 0.6
+special_effect = 13
+special_name = "Sugar Trap"
+special_description = "Tap in flight: the impact leaves sticky syrup. Trapped enemies cannot move next turn."
+shape = "candy"
+size = 11.0
+color = Color(0.957, 0.561, 0.694, 1.000)
+trail_color = Color(1.000, 0.600, 0.800, 0.550)
+spin = true
+sound = "shot_magic"
+
+[resource]
+script = ExtResource("1_c")
+id = "dr_taffy"
+display_name = "Dr. Taffy"
+title = "CANDY SCIENTIST"
+inspiration = "Original candy-kingdom scientist princess"
+personality = "Brilliant, bossy and very organized. Labels all her explosions."
+theme_color = Color(0.925, 0.251, 0.478, 1.000)
+unlock_level = 0
+unlock_cost = 400
+idle_style = "bob"
+victory_style = "spin"
+voice_pitch = 1.3
+quote_attack = "For science!"
+quote_victory = "Hypothesis confirmed."
+quote_defeat = "Data... inconclusive..."
+weapon = SubResource("Resource_weapon")
+look = {
+"body": "slim",
+"skin": Color(0.973, 0.733, 0.816, 1.000),
+"outfit": Color(0.980, 0.980, 0.980, 1.000),
+"outfit2": Color(0.941, 0.384, 0.573, 1.000),
+"pants": Color(0.925, 0.251, 0.478, 1.000),
+"boots": Color(0.678, 0.078, 0.341, 1.000),
+"accent": Color(1.000, 0.922, 0.231, 1.000),
+"hair": Color(0.941, 0.384, 0.573, 1.000),
+"hair_style": "long",
+"beard": "none",
+"beard_color": Color(0.000, 0.000, 0.000, 1.000),
+"headwear": "tiara",
+"held": "flask",
+"cape": "",
+"aura": "sparkle",
+"eyes": "goggles",
+"markings": "",
+"emblem": ""
+}

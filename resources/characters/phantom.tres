@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_data.gd" id="1_c"]
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="2_w"]
+
+[sub_resource type="Resource" id="Resource_weapon"]
+script = ExtResource("2_w")
+id = "clockwork_razor"
+display_name = "Clockwork Razor"
+description = "Spinning clockwork boomerang that curves back."
+damage = 30.0
+explosion_radius = 40.0
+knockback = 200.0
+crater_scale = 1.0
+trajectory_type = 4
+speed = 1050.0
+gravity_modifier = 0.85
+wind_factor = 1.0
+bounce_count = 0
+bounciness = 0.6
+special_effect = 17
+special_name = "Fog Phase"
+special_description = "Tap in flight: turns invisible and passes straight through terrain and walls for a moment."
+shape = "razor"
+size = 11.0
+color = Color(0.812, 0.847, 0.863, 1.000)
+trail_color = Color(0.800, 0.800, 0.900, 0.350)
+spin = true
+sound = "shot_light"
+
+[resource]
+script = ExtResource("1_c")
+id = "phantom"
+display_name = "The Victorian Phantom"
+title = "FOGBOUND MENACE"
+inspiration = "Fictional Victorian mystery-villain archetype"
+personality = "Theatrical gentleman villain who vanishes into fog mid-sentence. Purely fictional."
+theme_color = Color(0.376, 0.490, 0.545, 1.000)
+unlock_level = 0
+unlock_cost = 600
+idle_style = "sway"
+victory_style = "laugh"
+voice_pitch = 0.9
+quote_attack = "Now you see me..."
+quote_victory = "Into the fog I go."
+quote_defeat = "Curses... foiled..."
+weapon = SubResource("Resource_weapon")
+look = {
+"body": "slim",
+"skin": Color(0.878, 0.878, 0.878, 1.000),
+"outfit": Color(0.129, 0.129, 0.129, 1.000),
+"outfit2": Color(0.259, 0.259, 0.259, 1.000),
+"pants": Color(0.129, 0.129, 0.129, 1.000),
+"boots": Color(0.000, 0.000, 0.000, 1.000),
+"accent": Color(0.776, 0.157, 0.157, 1.000),
+"hair": "",
+"hair_style": "none",
+"beard": "none",
+"beard_color": Color(0.000, 0.000, 0.000, 1.000),
+"headwear": "top_hat",
+"held": "razor",
+"cape": Color(0.067, 0.067, 0.067, 1.000),
+"aura": "fog",
+"eyes": "mask",
+"markings": "",
+"emblem": ""
+}

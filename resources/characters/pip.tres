@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_data.gd" id="1_c"]
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="2_w"]
+
+[sub_resource type="Resource" id="Resource_weapon"]
+script = ExtResource("2_w")
+id = "adventure_blade"
+display_name = "Adventure Blade"
+description = "Spinning sword that rebounds once."
+damage = 30.0
+explosion_radius = 42.0
+knockback = 220.0
+crater_scale = 1.0
+trajectory_type = 3
+speed = 1000.0
+gravity_modifier = 1.0
+wind_factor = 1.0
+bounce_count = 1
+bounciness = 0.6
+special_effect = 11
+special_name = "Heroic Bounce"
+special_description = "Tap in flight: the next bounce rebounds straight toward the enemy."
+shape = "sword"
+size = 12.0
+color = Color(0.878, 0.878, 0.878, 1.000)
+trail_color = Color(0.800, 0.900, 1.000, 0.500)
+spin = true
+sound = "shot_light"
+
+[resource]
+script = ExtResource("1_c")
+id = "pip"
+display_name = "Pip the Brave"
+title = "QUEST KID"
+inspiration = "Original young adventurer"
+personality = "Fearless kid hero who shouts the name of every move."
+theme_color = Color(0.118, 0.533, 0.898, 1.000)
+unlock_level = 1
+idle_style = "bounce"
+victory_style = "jump"
+voice_pitch = 1.35
+quote_attack = "ADVENTURE STRIKE!"
+quote_victory = "Quest complete!"
+quote_defeat = "I'll be back!"
+weapon = SubResource("Resource_weapon")
+look = {
+"body": "human",
+"skin": Color(1.000, 0.878, 0.741, 1.000),
+"outfit": Color(0.118, 0.533, 0.898, 1.000),
+"outfit2": Color(0.082, 0.396, 0.753, 1.000),
+"pants": Color(0.224, 0.286, 0.671, 1.000),
+"boots": Color(0.129, 0.129, 0.129, 1.000),
+"accent": Color(0.263, 0.627, 0.278, 1.000),
+"hair": Color(1.000, 0.792, 0.157, 1.000),
+"hair_style": "spiky",
+"beard": "none",
+"beard_color": Color(0.000, 0.000, 0.000, 1.000),
+"headwear": "cap",
+"held": "sword",
+"cape": "",
+"aura": "",
+"eyes": "normal",
+"markings": "",
+"emblem": ""
+}

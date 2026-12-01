@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_data.gd" id="1_c"]
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="2_w"]
+
+[sub_resource type="Resource" id="Resource_weapon"]
+script = ExtResource("2_w")
+id = "dream_sand"
+display_name = "Dream Sand"
+description = "A swirling ball of glittering sleep-sand."
+damage = 28.0
+explosion_radius = 52.0
+knockback = 200.0
+crater_scale = 1.0
+trajectory_type = 0
+speed = 1000.0
+gravity_modifier = 0.9
+wind_factor = 1.0
+bounce_count = 0
+bounciness = 0.6
+special_effect = 8
+special_name = "Dream Warp"
+special_description = "Tap in flight: gravity reverses for a moment, lifting the shot upward."
+shape = "sand"
+size = 11.0
+color = Color(0.702, 0.616, 0.859, 1.000)
+trail_color = Color(0.800, 0.700, 1.000, 0.500)
+spin = false
+sound = "shot_magic"
+
+[resource]
+script = ExtResource("1_c")
+id = "morpheus"
+display_name = "Morpheus"
+title = "LORD OF DREAMS"
+inspiration = "Greek god of dreams (mythology)"
+personality = "Sleepy, soft-spoken and unsettling. Yawns mid-sentence."
+theme_color = Color(0.224, 0.286, 0.671, 1.000)
+unlock_level = 8
+idle_style = "float"
+victory_style = "spin"
+voice_pitch = 0.9
+quote_attack = "Sweet dreams..."
+quote_victory = "Sleep tight."
+quote_defeat = "Wake... up...?"
+weapon = SubResource("Resource_weapon")
+look = {
+"body": "slim",
+"skin": Color(0.624, 0.659, 0.855, 1.000),
+"outfit": Color(0.102, 0.137, 0.494, 1.000),
+"outfit2": Color(0.157, 0.208, 0.576, 1.000),
+"pants": Color(0.102, 0.137, 0.494, 1.000),
+"boots": Color(0.051, 0.071, 0.251, 1.000),
+"accent": Color(0.702, 0.616, 0.859, 1.000),
+"hair": "",
+"hair_style": "none",
+"beard": "none",
+"beard_color": Color(0.000, 0.000, 0.000, 1.000),
+"headwear": "dream_hood",
+"held": "sand",
+"cape": Color(0.051, 0.071, 0.251, 1.000),
+"aura": "dream",
+"eyes": "glow",
+"markings": "",
+"emblem": ""
+}

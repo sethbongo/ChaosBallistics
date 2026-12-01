@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_data.gd" id="1_c"]
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="2_w"]
+
+[sub_resource type="Resource" id="Resource_weapon"]
+script = ExtResource("2_w")
+id = "mjolnir"
+display_name = "Mjolnir"
+description = "Heavy hammer. Bounces back once off terrain."
+damage = 38.0
+explosion_radius = 60.0
+knockback = 420.0
+crater_scale = 1.0
+trajectory_type = 2
+speed = 1050.0
+gravity_modifier = 1.25
+wind_factor = 0.5
+bounce_count = 1
+bounciness = 0.55
+special_effect = 3
+special_name = "Thunder Recall"
+special_description = "Tap in flight: the hammer reverses direction and flies back."
+shape = "hammer"
+size = 13.0
+color = Color(0.690, 0.745, 0.773, 1.000)
+trail_color = Color(0.600, 0.800, 1.000, 0.500)
+spin = true
+sound = "shot_heavy"
+
+[resource]
+script = ExtResource("1_c")
+id = "thor"
+display_name = "Thor"
+title = "STORM HAMMER"
+inspiration = "Norse god of thunder (mythology)"
+personality = "Cheerful brawler who laughs at every explosion. Loves a good feast."
+theme_color = Color(0.565, 0.643, 0.682, 1.000)
+unlock_level = 3
+idle_style = "stomp"
+victory_style = "laugh"
+voice_pitch = 0.85
+quote_attack = "HAMMER TIME!"
+quote_victory = "HA! Another round!"
+quote_defeat = "I need... a nap."
+weapon = SubResource("Resource_weapon")
+look = {
+"body": "big",
+"skin": Color(0.945, 0.761, 0.490, 1.000),
+"outfit": Color(0.329, 0.431, 0.478, 1.000),
+"outfit2": Color(0.216, 0.278, 0.310, 1.000),
+"pants": Color(0.216, 0.278, 0.310, 1.000),
+"boots": Color(0.365, 0.251, 0.216, 1.000),
+"accent": Color(0.690, 0.745, 0.773, 1.000),
+"hair": Color(0.976, 0.843, 0.110, 1.000),
+"hair_style": "long",
+"beard": "full",
+"beard_color": Color(0.976, 0.843, 0.110, 1.000),
+"headwear": "winged_helm",
+"held": "hammer",
+"cape": Color(0.776, 0.157, 0.157, 1.000),
+"aura": "",
+"eyes": "normal",
+"markings": "",
+"emblem": ""
+}

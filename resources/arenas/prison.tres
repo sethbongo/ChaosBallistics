@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ArenaData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/arena_data.gd" id="1_a"]
+
+[resource]
+script = ExtResource("1_a")
+id = "prison"
+display_name = "Cell Block C"
+description = "Concrete floors, prison bars and steel walls."
+mechanic_text = "Steel walls make projectiles ricochet. Bank your shots!"
+gravity = 600.0
+wind_max = 0.0
+terrain_style = "flat"
+obstacle_set = "prison"
+sky_top = Color(0.216, 0.278, 0.310, 1.000)
+sky_bottom = Color(0.471, 0.565, 0.612, 1.000)
+ground_top = Color(0.620, 0.620, 0.620, 1.000)
+ground_fill = Color(0.459, 0.459, 0.459, 1.000)
+ground_dark = Color(0.259, 0.259, 0.259, 1.000)
+accent = Color(1.000, 0.792, 0.157, 1.000)
+music = "battle"

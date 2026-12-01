@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ArenaData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/arena_data.gd" id="1_a"]
+
+[resource]
+script = ExtResource("1_a")
+id = "atlantis"
+display_name = "Sunken Atlantis"
+description = "A glowing underwater palace of giant statues."
+mechanic_text = "Glowing water currents push projectiles sideways."
+gravity = 450.0
+wind_max = 0.0
+drag = 0.3
+currents = true
+terrain_style = "ruins"
+sky_top = Color(0.000, 0.302, 0.251, 1.000)
+sky_bottom = Color(0.149, 0.651, 0.604, 1.000)
+ground_top = Color(0.698, 0.875, 0.859, 1.000)
+ground_fill = Color(0.502, 0.796, 0.769, 1.000)
+ground_dark = Color(0.302, 0.714, 0.675, 1.000)
+accent = Color(1.000, 0.835, 0.310, 1.000)
+music = "battle"

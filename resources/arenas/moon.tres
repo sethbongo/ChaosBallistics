@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ArenaData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/arena_data.gd" id="1_a"]
+
+[resource]
+script = ExtResource("1_a")
+id = "moon"
+display_name = "Crater Moon"
+description = "Silent craters under a black, starry sky."
+mechanic_text = "Low gravity: shots fly far and hang in the air. Use less power!"
+gravity = 170.0
+wind_max = 0.0
+terrain_style = "craters"
+sky_top = Color(0.000, 0.000, 0.000, 1.000)
+sky_bottom = Color(0.102, 0.102, 0.180, 1.000)
+ground_top = Color(0.878, 0.878, 0.878, 1.000)
+ground_fill = Color(0.620, 0.620, 0.620, 1.000)
+ground_dark = Color(0.380, 0.380, 0.380, 1.000)
+accent = Color(1.000, 1.000, 1.000, 1.000)
+music = "battle"

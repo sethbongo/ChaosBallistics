@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_data.gd" id="1_c"]
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="2_w"]
+
+[sub_resource type="Resource" id="Resource_weapon"]
+script = ExtResource("2_w")
+id = "stretch_punch"
+display_name = "Stretch Punch"
+description = "A giant rubbery fist with heavy knockback."
+damage = 30.0
+explosion_radius = 40.0
+knockback = 340.0
+crater_scale = 1.0
+trajectory_type = 1
+speed = 1050.0
+gravity_modifier = 0.85
+wind_factor = 0.6
+bounce_count = 0
+bounciness = 0.6
+special_effect = 12
+special_name = "Elastic Snap"
+special_description = "Tap in flight: the fist stretches forward in a straight line, then snaps back to normal flight."
+shape = "fist"
+size = 12.0
+color = Color(0.984, 0.753, 0.176, 1.000)
+trail_color = Color(1.000, 0.850, 0.300, 0.500)
+spin = false
+sound = "boing"
+
+[resource]
+script = ExtResource("1_c")
+id = "noodle_pup"
+display_name = "Noodle Pup"
+title = "STRETCHY SIDEKICK"
+inspiration = "Original stretchy cartoon dog"
+personality = "Laid-back and goofy. Stretches into silly shapes when bored."
+theme_color = Color(0.984, 0.753, 0.176, 1.000)
+unlock_level = 0
+unlock_cost = 0
+idle_style = "sway"
+victory_style = "dance"
+voice_pitch = 0.95
+quote_attack = "Stretch-a-punch!"
+quote_victory = "Easy peasy, dude."
+quote_defeat = "Too... stretched..."
+weapon = SubResource("Resource_weapon")
+look = {
+"body": "dog",
+"skin": Color(0.984, 0.753, 0.176, 1.000),
+"outfit": Color(0.984, 0.753, 0.176, 1.000),
+"outfit2": Color(0.976, 0.659, 0.145, 1.000),
+"pants": Color(0.984, 0.753, 0.176, 1.000),
+"boots": Color(0.976, 0.659, 0.145, 1.000),
+"accent": Color(0.365, 0.251, 0.216, 1.000),
+"hair": "",
+"hair_style": "none",
+"beard": "none",
+"beard_color": Color(0.000, 0.000, 0.000, 1.000),
+"headwear": "none",
+"held": "none",
+"cape": "",
+"aura": "",
+"eyes": "normal",
+"markings": "",
+"emblem": ""
+}

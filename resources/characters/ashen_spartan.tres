@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_data.gd" id="1_c"]
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="2_w"]
+
+[sub_resource type="Resource" id="Resource_weapon"]
+script = ExtResource("2_w")
+id = "chain_blade"
+display_name = "Chain Blade"
+description = "Thrown blade on a chain. It pulls back toward you in flight."
+damage = 34.0
+explosion_radius = 50.0
+knockback = 300.0
+crater_scale = 1.0
+trajectory_type = 4
+speed = 1050.0
+gravity_modifier = 1.0
+wind_factor = 1.0
+bounce_count = 0
+bounciness = 0.6
+special_effect = 6
+special_name = "Rage Burst"
+special_description = "Tap in flight: arms a huge rage explosion (bigger blast, more damage and knockback)."
+shape = "chain_blade"
+size = 12.0
+color = Color(1.000, 0.439, 0.263, 1.000)
+trail_color = Color(1.000, 0.400, 0.200, 0.600)
+spin = true
+sound = "shot_heavy"
+
+[resource]
+script = ExtResource("1_c")
+id = "ashen_spartan"
+display_name = "Ashen Spartan"
+title = "WRATH OF SPARTA"
+inspiration = "Original Greek warrior archetype"
+personality = "Grim and short-tempered, but secretly loves cats. Speaks only in growls."
+theme_color = Color(0.718, 0.110, 0.110, 1.000)
+unlock_level = 0
+unlock_cost = 0
+idle_style = "stomp"
+victory_style = "flex"
+voice_pitch = 0.7
+quote_attack = "RAAAH!"
+quote_victory = "...Hmph."
+quote_defeat = "Not... yet..."
+weapon = SubResource("Resource_weapon")
+look = {
+"body": "big",
+"skin": Color(0.910, 0.894, 0.863, 1.000),
+"outfit": Color(0.365, 0.251, 0.216, 1.000),
+"outfit2": Color(0.553, 0.431, 0.388, 1.000),
+"pants": Color(0.243, 0.153, 0.137, 1.000),
+"boots": Color(0.243, 0.153, 0.137, 1.000),
+"accent": Color(0.741, 0.741, 0.741, 1.000),
+"hair": "",
+"hair_style": "none",
+"beard": "full",
+"beard_color": Color(0.243, 0.153, 0.137, 1.000),
+"headwear": "none",
+"held": "blade_chain",
+"cape": "",
+"aura": "fire",
+"eyes": "normal",
+"markings": "red_tattoo",
+"emblem": ""
+}

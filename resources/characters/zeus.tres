@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_data.gd" id="1_c"]
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="2_w"]
+
+[sub_resource type="Resource" id="Resource_weapon"]
+script = ExtResource("2_w")
+id = "thunderbolt"
+display_name = "Thunderbolt"
+description = "A fast, almost straight bolt of lightning."
+damage = 28.0
+explosion_radius = 40.0
+knockback = 180.0
+crater_scale = 1.0
+trajectory_type = 1
+speed = 1150.0
+gravity_modifier = 0.55
+wind_factor = 0.4
+bounce_count = 0
+bounciness = 0.6
+special_effect = 2
+special_name = "Chain Lightning"
+special_description = "Tap in flight: lightning jumps from the bolt to an enemy within range."
+shape = "bolt"
+size = 10.0
+color = Color(1.000, 0.945, 0.463, 1.000)
+trail_color = Color(1.000, 1.000, 0.500, 0.700)
+spin = false
+sound = "shot_magic"
+
+[resource]
+script = ExtResource("1_c")
+id = "zeus"
+display_name = "Zeus"
+title = "SKY THUNDERER"
+inspiration = "Greek king of the gods (mythology)"
+personality = "Loud, theatrical and a little vain. Never stops talking about Mount Olympus."
+theme_color = Color(1.000, 0.824, 0.247, 1.000)
+unlock_level = 10
+idle_style = "float"
+victory_style = "flex"
+voice_pitch = 0.75
+quote_attack = "BY THE SKY!"
+quote_victory = "Bow before the bolt!"
+quote_defeat = "Impossible..."
+weapon = SubResource("Resource_weapon")
+look = {
+"body": "human",
+"skin": Color(0.949, 0.776, 0.627, 1.000),
+"outfit": Color(0.961, 0.961, 0.961, 1.000),
+"outfit2": Color(0.831, 0.686, 0.216, 1.000),
+"pants": Color(0.910, 0.910, 0.910, 1.000),
+"boots": Color(0.831, 0.686, 0.216, 1.000),
+"accent": Color(1.000, 0.835, 0.310, 1.000),
+"hair": Color(1.000, 1.000, 1.000, 1.000),
+"hair_style": "curly",
+"beard": "full",
+"beard_color": Color(1.000, 1.000, 1.000, 1.000),
+"headwear": "laurel",
+"held": "bolt",
+"cape": Color(0.247, 0.318, 0.710, 1.000),
+"aura": "lightning",
+"eyes": "glow",
+"markings": "",
+"emblem": "bolt"
+}

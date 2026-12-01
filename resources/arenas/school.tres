@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ArenaData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/arena_data.gd" id="1_a"]
+
+[resource]
+script = ExtResource("1_a")
+id = "school"
+display_name = "Recess Rumble"
+description = "A schoolyard battlefield of desks, lockers and blackboards."
+mechanic_text = "Desks and lockers block shots. Blast them out of the way!"
+gravity = 600.0
+wind_max = 2.0
+terrain_style = "flat"
+obstacle_set = "school"
+sky_top = Color(0.310, 0.765, 0.969, 1.000)
+sky_bottom = Color(0.882, 0.961, 0.996, 1.000)
+ground_top = Color(0.400, 0.733, 0.416, 1.000)
+ground_fill = Color(0.631, 0.533, 0.498, 1.000)
+ground_dark = Color(0.427, 0.298, 0.255, 1.000)
+accent = Color(1.000, 0.922, 0.231, 1.000)
+music = "battle"

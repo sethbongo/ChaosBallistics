@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="1_w"]
+
+[resource]
+script = ExtResource("1_w")
+id = "boing_grenade"
+display_name = "Boing Grenade"
+description = "Bounces 3 times before exploding. Under-power it and roll it in!"
+damage = 26.0
+explosion_radius = 52.0
+knockback = 220.0
+crater_scale = 1.0
+trajectory_type = 3
+speed = 1000.0
+gravity_modifier = 1.0
+wind_factor = 1.0
+bounce_count = 3
+bounciness = 0.62
+special_effect = 0
+special_name = ""
+special_description = ""
+shape = "grenade"
+size = 9.0
+color = Color(0.227, 0.490, 0.267, 1.000)
+trail_color = Color(0.600, 1.000, 0.500, 0.500)
+spin = false
+sound = "shot_light"

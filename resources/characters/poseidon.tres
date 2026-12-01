@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_data.gd" id="1_c"]
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="2_w"]
+
+[sub_resource type="Resource" id="Resource_weapon"]
+script = ExtResource("2_w")
+id = "tidal_trident"
+display_name = "Tidal Trident"
+description = "A trident wrapped in sea water."
+damage = 32.0
+explosion_radius = 55.0
+knockback = 260.0
+crater_scale = 1.0
+trajectory_type = 0
+speed = 1000.0
+gravity_modifier = 1.0
+wind_factor = 1.0
+bounce_count = 0
+bounciness = 0.6
+special_effect = 16
+special_name = "Tidal Pull"
+special_description = "Tap in flight to arm a whirlpool: the impact pulls enemies to its center."
+shape = "trident"
+size = 12.0
+color = Color(0.302, 0.816, 0.882, 1.000)
+trail_color = Color(0.300, 0.800, 1.000, 0.550)
+spin = false
+sound = "shot_magic"
+
+[resource]
+script = ExtResource("1_c")
+id = "poseidon"
+display_name = "Poseidon"
+title = "TIDE KING"
+inspiration = "Greek god of the sea (mythology)"
+personality = "Booming, proud and dramatic. Treats every duel like a storm at sea."
+theme_color = Color(0.161, 0.714, 0.839, 1.000)
+max_hp = 100
+unlock_level = 6
+unlock_cost = 0
+idle_style = "sway"
+victory_style = "flex"
+defeat_style = "topple"
+voice_pitch = 0.8
+quote_attack = "Feel the tide!"
+quote_victory = "The sea always wins."
+quote_defeat = "Washed... ashore..."
+weapon = SubResource("Resource_weapon")
+look = {
+"body": "big",
+"skin": Color(0.561, 0.827, 0.957, 1.000),
+"outfit": Color(0.106, 0.541, 0.561, 1.000),
+"outfit2": Color(0.059, 0.369, 0.400, 1.000),
+"pants": Color(0.059, 0.369, 0.400, 1.000),
+"boots": Color(0.831, 0.686, 0.216, 1.000),
+"accent": Color(1.000, 0.835, 0.310, 1.000),
+"hair": Color(0.878, 0.969, 1.000, 1.000),
+"hair_style": "long",
+"beard": "long",
+"beard_color": Color(0.878, 0.969, 1.000, 1.000),
+"headwear": "sea_crown",
+"held": "trident",
+"cape": "",
+"aura": "water",
+"eyes": "normal",
+"markings": "",
+"emblem": ""
+}

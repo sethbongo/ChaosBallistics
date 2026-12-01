@@ -1,0 +1,19 @@
+# Godot 4
+.godot/
+/android/
+export/
+build/
+*.apk
+*.aab
+*.ipa
+# Never commit signing keys
+*.keystore
+*.jks
+# Python cache from tools/
+__pycache__/
+
+# Instructor handout (not part of the project)
+ITSD 85 Lab*.pdf
+
+# Art review previews (generated, not shipped)
+tools/pixel_art/_preview/

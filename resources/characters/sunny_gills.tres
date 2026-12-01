@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_data.gd" id="1_c"]
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="2_w"]
+
+[sub_resource type="Resource" id="Resource_weapon"]
+script = ExtResource("2_w")
+id = "bubble_bomb"
+display_name = "Bubble Bomb"
+description = "A wobbly soap bomb that floats on the wind."
+damage = 24.0
+explosion_radius = 52.0
+knockback = 180.0
+crater_scale = 1.0
+trajectory_type = 5
+speed = 950.0
+gravity_modifier = 0.65
+wind_factor = 1.4
+bounce_count = 0
+bounciness = 0.6
+special_effect = 10
+special_name = "Bubble Chain"
+special_description = "Tap in flight: releases three floating bubble mines that pop on contact."
+shape = "bubble"
+size = 12.0
+color = Color(0.502, 0.871, 0.918, 1.000)
+trail_color = Color(0.700, 0.950, 1.000, 0.450)
+spin = false
+sound = "pop"
+
+[resource]
+script = ExtResource("1_c")
+id = "sunny_gills"
+display_name = "Sunny Gills"
+title = "BUBBLY BUDDY"
+inspiration = "Original cartoon fish with legs"
+personality = "Endlessly cheerful and polite. Apologizes after every hit."
+theme_color = Color(1.000, 0.596, 0.000, 1.000)
+unlock_level = 5
+idle_style = "bounce"
+victory_style = "jump"
+voice_pitch = 1.5
+quote_attack = "Sorry in advance!"
+quote_victory = "Yay! Good game!"
+quote_defeat = "Oh no, bubbles..."
+weapon = SubResource("Resource_weapon")
+look = {
+"body": "fish",
+"skin": Color(1.000, 0.596, 0.000, 1.000),
+"outfit": Color(1.000, 0.596, 0.000, 1.000),
+"outfit2": Color(0.961, 0.486, 0.000, 1.000),
+"pants": Color(1.000, 0.596, 0.000, 1.000),
+"boots": Color(0.298, 0.686, 0.314, 1.000),
+"accent": Color(1.000, 1.000, 1.000, 1.000),
+"hair": "",
+"hair_style": "none",
+"beard": "none",
+"beard_color": Color(0.000, 0.000, 0.000, 1.000),
+"headwear": "none",
+"held": "bubble_wand",
+"cape": "",
+"aura": "",
+"eyes": "normal",
+"markings": "",
+"emblem": ""
+}

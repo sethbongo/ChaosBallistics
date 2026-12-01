@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="1_w"]
+
+[resource]
+script = ExtResource("1_w")
+id = "chaos_bomb"
+display_name = "Chaos Bomb"
+description = "Reliable round bomb. Medium arc, big crater."
+damage = 30.0
+explosion_radius = 60.0
+knockback = 260.0
+crater_scale = 1.0
+trajectory_type = 0
+speed = 1000.0
+gravity_modifier = 1.0
+wind_factor = 1.0
+bounce_count = 0
+bounciness = 0.6
+special_effect = 0
+special_name = ""
+special_description = ""
+shape = "bomb"
+size = 11.0
+color = Color(0.169, 0.176, 0.259, 1.000)
+trail_color = Color(1.000, 0.600, 0.200, 0.600)
+spin = false
+sound = "shot_heavy"

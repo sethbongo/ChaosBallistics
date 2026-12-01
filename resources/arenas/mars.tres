@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ArenaData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/arena_data.gd" id="1_a"]
+
+[resource]
+script = ExtResource("1_a")
+id = "mars"
+display_name = "Red Mesa"
+description = "Rusty cliffs and canyons on the red planet."
+mechanic_text = "Reduced gravity and dusty winds. Shots travel further."
+gravity = 300.0
+wind_max = 5.0
+terrain_style = "cliffs"
+sky_top = Color(0.243, 0.122, 0.102, 1.000)
+sky_bottom = Color(0.847, 0.263, 0.082, 1.000)
+ground_top = Color(1.000, 0.439, 0.263, 1.000)
+ground_fill = Color(0.749, 0.212, 0.047, 1.000)
+ground_dark = Color(0.498, 0.141, 0.063, 1.000)
+accent = Color(1.000, 0.800, 0.737, 1.000)
+music = "battle"

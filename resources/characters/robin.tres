@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_data.gd" id="1_c"]
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="2_w"]
+
+[sub_resource type="Resource" id="Resource_weapon"]
+script = ExtResource("2_w")
+id = "split_arrow"
+display_name = "Split Arrow"
+description = "Fast, accurate arrow. The headshot specialist."
+damage = 24.0
+explosion_radius = 30.0
+knockback = 140.0
+crater_scale = 0.7
+trajectory_type = 1
+speed = 1150.0
+gravity_modifier = 0.7
+wind_factor = 0.6
+bounce_count = 0
+bounciness = 0.6
+special_effect = 1
+special_name = "Three-Way Shot"
+special_description = "Tap in flight: the arrow splits into three arrows fanning out."
+shape = "arrow"
+size = 10.0
+color = Color(0.843, 0.800, 0.784, 1.000)
+trail_color = Color(1.000, 1.000, 1.000, 0.450)
+spin = false
+sound = "shot_light"
+
+[resource]
+script = ExtResource("1_c")
+id = "robin"
+display_name = "Robin Hood"
+title = "OUTLAW ARCHER"
+inspiration = "English folk-legend outlaw"
+personality = "Charming show-off who never misses a chance to bow to the crowd."
+theme_color = Color(0.408, 0.624, 0.220, 1.000)
+unlock_level = 2
+idle_style = "bob"
+victory_style = "dance"
+voice_pitch = 1.05
+quote_attack = "Bullseye!"
+quote_victory = "Robbed you of victory!"
+quote_defeat = "Missed... the target..."
+weapon = SubResource("Resource_weapon")
+look = {
+"body": "slim",
+"skin": Color(0.878, 0.675, 0.412, 1.000),
+"outfit": Color(0.333, 0.545, 0.184, 1.000),
+"outfit2": Color(0.200, 0.412, 0.118, 1.000),
+"pants": Color(0.365, 0.251, 0.216, 1.000),
+"boots": Color(0.306, 0.204, 0.180, 1.000),
+"accent": Color(0.631, 0.533, 0.498, 1.000),
+"hair": Color(0.427, 0.298, 0.255, 1.000),
+"hair_style": "short",
+"beard": "goatee",
+"beard_color": Color(0.427, 0.298, 0.255, 1.000),
+"headwear": "hood_feather",
+"held": "bow",
+"cape": Color(0.200, 0.412, 0.118, 1.000),
+"aura": "",
+"eyes": "normal",
+"markings": "",
+"emblem": ""
+}

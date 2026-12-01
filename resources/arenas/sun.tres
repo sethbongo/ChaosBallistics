@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ArenaData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/arena_data.gd" id="1_a"]
+
+[resource]
+script = ExtResource("1_a")
+id = "sun"
+display_name = "Solar Flare"
+description = "A cartoon battlefield on the surface of the Sun."
+mechanic_text = "Heat columns push shots upward. Do not fall into the plasma!"
+gravity = 600.0
+wind_max = 3.0
+lava_level = 780.0
+heat_zones = true
+terrain_style = "islands"
+obstacle_set = "sun"
+sky_top = Color(1.000, 0.435, 0.000, 1.000)
+sky_bottom = Color(1.000, 0.933, 0.345, 1.000)
+ground_top = Color(1.000, 0.671, 0.000, 1.000)
+ground_fill = Color(0.902, 0.318, 0.000, 1.000)
+ground_dark = Color(0.749, 0.212, 0.047, 1.000)
+accent = Color(1.000, 0.961, 0.616, 1.000)
+music = "battle"

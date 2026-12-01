@@ -1,0 +1,36 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/battle.gd" id="1_b"]
+[ext_resource type="Script" path="res://scripts/terrain/arena_background.gd" id="2_bg"]
+[ext_resource type="PackedScene" path="res://scenes/terrain/terrain.tscn" id="3_t"]
+[ext_resource type="Script" path="res://scripts/terrain/arena_ambient.gd" id="4_a"]
+[ext_resource type="Script" path="res://scripts/effects/fx_layer.gd" id="5_fx"]
+[ext_resource type="Script" path="res://scripts/gameplay/battle_camera.gd" id="6_c"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/hud.tscn" id="7_h"]
+[ext_resource type="Script" path="res://scripts/gameplay/aim_guide.gd" id="8_g"]
+
+[node name="Battle" type="Node2D"]
+script = ExtResource("1_b")
+
+[node name="Background" type="Node2D" parent="."]
+script = ExtResource("2_bg")
+
+[node name="Terrain" parent="." instance=ExtResource("3_t")]
+
+[node name="Ambient" type="Node2D" parent="."]
+script = ExtResource("4_a")
+
+[node name="Characters" type="Node2D" parent="."]
+
+[node name="AimGuide" type="Node2D" parent="."]
+script = ExtResource("8_g")
+
+[node name="Projectiles" type="Node2D" parent="."]
+
+[node name="FX" type="Node2D" parent="."]
+script = ExtResource("5_fx")
+
+[node name="Camera" type="Camera2D" parent="."]
+script = ExtResource("6_c")
+
+[node name="HUD" parent="." instance=ExtResource("7_h")]

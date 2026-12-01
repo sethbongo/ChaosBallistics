@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ArenaData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/arena_data.gd" id="1_a"]
+
+[resource]
+script = ExtResource("1_a")
+id = "underwater"
+display_name = "Coral Deep"
+description = "The ocean floor: coral, bubbles and curious fish."
+mechanic_text = "Underwater: weaker gravity and heavy water drag slow every shot."
+gravity = 380.0
+wind_max = 0.0
+drag = 0.55
+terrain_style = "seabed"
+sky_top = Color(0.004, 0.341, 0.608, 1.000)
+sky_bottom = Color(0.310, 0.765, 0.969, 1.000)
+ground_top = Color(1.000, 0.800, 0.502, 1.000)
+ground_fill = Color(0.784, 0.631, 0.396, 1.000)
+ground_dark = Color(0.553, 0.431, 0.388, 1.000)
+accent = Color(1.000, 0.541, 0.502, 1.000)
+music = "battle"

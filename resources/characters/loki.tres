@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_data.gd" id="1_c"]
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="2_w"]
+
+[sub_resource type="Resource" id="Resource_weapon"]
+script = ExtResource("2_w")
+id = "illusion_dagger"
+display_name = "Illusion Dagger"
+description = "Quick dagger that loves company."
+damage = 26.0
+explosion_radius = 38.0
+knockback = 160.0
+crater_scale = 1.0
+trajectory_type = 0
+speed = 1080.0
+gravity_modifier = 0.8
+wind_factor = 1.0
+bounce_count = 0
+bounciness = 0.6
+special_effect = 4
+special_name = "Mirror Trick"
+special_description = "Tap in flight: two illusion daggers split off. They sting for a little damage."
+shape = "dagger"
+size = 10.0
+color = Color(0.506, 0.780, 0.518, 1.000)
+trail_color = Color(0.500, 1.000, 0.500, 0.500)
+spin = false
+sound = "shot_light"
+
+[resource]
+script = ExtResource("1_c")
+id = "loki"
+display_name = "Loki"
+title = "THE TRICKSTER"
+inspiration = "Norse trickster god (mythology)"
+personality = "Smug, sneaky and always grinning. Lies about everything, even his lies."
+theme_color = Color(0.298, 0.686, 0.314, 1.000)
+unlock_level = 0
+unlock_cost = 0
+idle_style = "sway"
+victory_style = "laugh"
+voice_pitch = 1.15
+quote_attack = "Which one is real?"
+quote_victory = "Fooled you!"
+quote_defeat = "That was... a decoy..."
+weapon = SubResource("Resource_weapon")
+look = {
+"body": "slim",
+"skin": Color(0.953, 0.878, 0.780, 1.000),
+"outfit": Color(0.180, 0.490, 0.196, 1.000),
+"outfit2": Color(0.106, 0.369, 0.125, 1.000),
+"pants": Color(0.106, 0.106, 0.106, 1.000),
+"boots": Color(0.106, 0.106, 0.106, 1.000),
+"accent": Color(1.000, 0.792, 0.157, 1.000),
+"hair": Color(0.067, 0.067, 0.067, 1.000),
+"hair_style": "long",
+"beard": "none",
+"beard_color": Color(0.067, 0.067, 0.067, 1.000),
+"headwear": "horned_helm",
+"held": "dagger",
+"cape": Color(0.106, 0.369, 0.125, 1.000),
+"aura": "sparkle",
+"eyes": "normal",
+"markings": "",
+"emblem": ""
+}

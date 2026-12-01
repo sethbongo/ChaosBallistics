@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ArenaData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/arena_data.gd" id="1_a"]
+
+[resource]
+script = ExtResource("1_a")
+id = "desert"
+display_name = "Dune Sea"
+description = "Endless dunes, cliffs and half-buried ruins."
+mechanic_text = "Sandstorm! Wind is much stronger here."
+gravity = 600.0
+wind_max = 9.0
+terrain_style = "dunes"
+sky_top = Color(1.000, 0.620, 0.251, 1.000)
+sky_bottom = Color(1.000, 0.878, 0.698, 1.000)
+ground_top = Color(1.000, 0.820, 0.502, 1.000)
+ground_fill = Color(0.878, 0.643, 0.345, 1.000)
+ground_dark = Color(0.690, 0.478, 0.231, 1.000)
+accent = Color(1.000, 0.953, 0.878, 1.000)
+music = "battle"

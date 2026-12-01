@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_data.gd" id="1_c"]
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="2_w"]
+
+[sub_resource type="Resource" id="Resource_weapon"]
+script = ExtResource("2_w")
+id = "micro_rocket"
+display_name = "Micro-Rocket"
+description = "Self-built rocket with smart guidance."
+damage = 30.0
+explosion_radius = 48.0
+knockback = 240.0
+crater_scale = 1.0
+trajectory_type = 0
+speed = 1050.0
+gravity_modifier = 0.9
+wind_factor = 0.7
+bounce_count = 0
+bounciness = 0.6
+special_effect = 5
+special_name = "Target Lock"
+special_description = "Tap in flight: the rocket briefly steers toward the enemy."
+shape = "rocket"
+size = 10.0
+color = Color(0.937, 0.325, 0.314, 1.000)
+trail_color = Color(1.000, 0.700, 0.300, 0.700)
+spin = false
+sound = "rocket"
+
+[resource]
+script = ExtResource("1_c")
+id = "max_alloy"
+display_name = "Max Alloy"
+title = "REACTOR KNIGHT"
+inspiration = "Original armored inventor hero"
+personality = "Fast-talking genius inventor. Narrates his own \"upgrades\" mid-fight."
+theme_color = Color(0.898, 0.224, 0.208, 1.000)
+unlock_level = 9
+idle_style = "float"
+victory_style = "spin"
+voice_pitch = 1.0
+quote_attack = "Target acquired!"
+quote_victory = "Upgrade complete."
+quote_defeat = "Power... failing..."
+weapon = SubResource("Resource_weapon")
+look = {
+"body": "human",
+"skin": Color(0.776, 0.157, 0.157, 1.000),
+"outfit": Color(0.776, 0.157, 0.157, 1.000),
+"outfit2": Color(1.000, 0.702, 0.000, 1.000),
+"pants": Color(0.718, 0.110, 0.110, 1.000),
+"boots": Color(1.000, 0.702, 0.000, 1.000),
+"accent": Color(1.000, 0.835, 0.310, 1.000),
+"hair": "",
+"hair_style": "none",
+"beard": "none",
+"beard_color": Color(0.000, 0.000, 0.000, 1.000),
+"headwear": "visor_helm",
+"held": "none",
+"cape": "",
+"aura": "",
+"eyes": "visor",
+"markings": "",
+"emblem": "reactor"
+}

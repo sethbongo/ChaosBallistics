@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_data.gd" id="1_c"]
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="2_w"]
+
+[sub_resource type="Resource" id="Resource_weapon"]
+script = ExtResource("2_w")
+id = "olympic_boulder"
+display_name = "Olympic Boulder"
+description = "Extremely heavy. Huge blast, massive knockback."
+damage = 42.0
+explosion_radius = 65.0
+knockback = 480.0
+crater_scale = 1.2
+trajectory_type = 2
+speed = 1050.0
+gravity_modifier = 1.35
+wind_factor = 0.3
+bounce_count = 0
+bounciness = 0.6
+special_effect = 15
+special_name = "Godlike Throw"
+special_description = "Tap in flight: the boulder rockets forward with far more power and damage."
+shape = "boulder"
+size = 15.0
+color = Color(0.553, 0.431, 0.388, 1.000)
+trail_color = Color(0.800, 0.700, 0.600, 0.500)
+spin = true
+sound = "shot_heavy"
+
+[resource]
+script = ExtResource("1_c")
+id = "hercules"
+display_name = "Hercules"
+title = "OLYMPIAN STRONGMAN"
+inspiration = "Greek demigod hero (mythology)"
+personality = "Huge, kind-hearted and very loud. Counts his muscles out loud."
+theme_color = Color(0.804, 0.498, 0.196, 1.000)
+unlock_level = 0
+unlock_cost = 0
+idle_style = "stomp"
+victory_style = "flex"
+voice_pitch = 0.8
+quote_attack = "HYAAA!"
+quote_victory = "Too easy!"
+quote_defeat = "Need... more... protein..."
+weapon = SubResource("Resource_weapon")
+look = {
+"body": "big",
+"skin": Color(0.847, 0.635, 0.420, 1.000),
+"outfit": Color(0.804, 0.498, 0.196, 1.000),
+"outfit2": Color(0.553, 0.333, 0.141, 1.000),
+"pants": Color(0.553, 0.333, 0.141, 1.000),
+"boots": Color(0.365, 0.251, 0.216, 1.000),
+"accent": Color(1.000, 0.835, 0.310, 1.000),
+"hair": Color(0.306, 0.204, 0.180, 1.000),
+"hair_style": "curly",
+"beard": "stubble",
+"beard_color": Color(0.306, 0.204, 0.180, 1.000),
+"headwear": "headband",
+"held": "boulder",
+"cape": Color(0.082, 0.396, 0.753, 1.000),
+"aura": "",
+"eyes": "normal",
+"markings": "",
+"emblem": ""
+}

@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_data.gd" id="1_c"]
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="2_w"]
+
+[sub_resource type="Resource" id="Resource_weapon"]
+script = ExtResource("2_w")
+id = "bass_bomb"
+display_name = "Bass Bomb"
+description = "A heavy speaker bomb that hits like a drop."
+damage = 30.0
+explosion_radius = 55.0
+knockback = 260.0
+crater_scale = 1.0
+trajectory_type = 2
+speed = 1050.0
+gravity_modifier = 1.1
+wind_factor = 0.7
+bounce_count = 0
+bounciness = 0.6
+special_effect = 14
+special_name = "Sonic Shockwave"
+special_description = "Tap in flight: a horizontal sonic wave shoves nearby enemies away."
+shape = "speaker"
+size = 12.0
+color = Color(0.259, 0.259, 0.259, 1.000)
+trail_color = Color(1.000, 0.300, 0.300, 0.500)
+spin = false
+sound = "shot_heavy"
+
+[resource]
+script = ExtResource("1_c")
+id = "vex"
+display_name = "Vex Nocturne"
+title = "VAMPIRE ROCKER"
+inspiration = "Original vampire rock musician"
+personality = "Cool, sarcastic, 900 years old. Plays a bass shaped like an axe."
+theme_color = Color(0.827, 0.184, 0.184, 1.000)
+unlock_level = 7
+idle_style = "float"
+victory_style = "laugh"
+voice_pitch = 1.1
+quote_attack = "Turn it up!"
+quote_victory = "Encore? Nah."
+quote_defeat = "Lame..."
+weapon = SubResource("Resource_weapon")
+look = {
+"body": "slim",
+"skin": Color(0.690, 0.745, 0.773, 1.000),
+"outfit": Color(0.718, 0.110, 0.110, 1.000),
+"outfit2": Color(0.129, 0.129, 0.129, 1.000),
+"pants": Color(0.149, 0.196, 0.220, 1.000),
+"boots": Color(0.129, 0.129, 0.129, 1.000),
+"accent": Color(1.000, 0.322, 0.322, 1.000),
+"hair": Color(0.071, 0.071, 0.071, 1.000),
+"hair_style": "long",
+"beard": "none",
+"beard_color": Color(0.000, 0.000, 0.000, 1.000),
+"headwear": "none",
+"held": "axe_bass",
+"cape": "",
+"aura": "notes",
+"eyes": "normal",
+"markings": "fangs",
+"emblem": ""
+}

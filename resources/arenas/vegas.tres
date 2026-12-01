@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ArenaData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/arena_data.gd" id="1_a"]
+
+[resource]
+script = ExtResource("1_a")
+id = "vegas"
+display_name = "Neon Jackpot"
+description = "A fictional cartoon casino strip full of neon and fireworks."
+mechanic_text = "Smash slot machines for bonus Chaos Coins!"
+gravity = 600.0
+wind_max = 3.0
+terrain_style = "city"
+obstacle_set = "vegas"
+sky_top = Color(0.102, 0.000, 0.200, 1.000)
+sky_bottom = Color(0.416, 0.106, 0.604, 1.000)
+ground_top = Color(1.000, 0.251, 0.506, 1.000)
+ground_fill = Color(0.192, 0.106, 0.573, 1.000)
+ground_dark = Color(0.102, 0.059, 0.302, 1.000)
+accent = Color(0.000, 0.898, 1.000, 1.000)
+music = "battle"

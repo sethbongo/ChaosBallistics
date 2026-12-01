@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_data.gd" id="1_c"]
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="2_w"]
+
+[sub_resource type="Resource" id="Resource_weapon"]
+script = ExtResource("2_w")
+id = "cheese_cannon"
+display_name = "Cheese Cannon"
+description = "A bouncing wedge of extra-stinky cheese."
+damage = 26.0
+explosion_radius = 46.0
+knockback = 220.0
+crater_scale = 1.0
+trajectory_type = 3
+speed = 1000.0
+gravity_modifier = 1.0
+wind_factor = 1.0
+bounce_count = 2
+bounciness = 0.65
+special_effect = 9
+special_name = "Ridiculous Ricochet"
+special_description = "Tap in flight: gains three extra wild bounces."
+shape = "cheese"
+size = 11.0
+color = Color(1.000, 0.835, 0.310, 1.000)
+trail_color = Color(1.000, 0.900, 0.400, 0.500)
+spin = true
+sound = "boing"
+
+[resource]
+script = ExtResource("1_c")
+id = "rascal"
+display_name = "Rascal Whiskers"
+title = "CHAOS CAT"
+inspiration = "Original cartoon cat schoolboy"
+personality = "Hyperactive troublemaker who turns every lesson into a disaster. Means well. Mostly."
+theme_color = Color(0.259, 0.647, 0.961, 1.000)
+unlock_level = 0
+unlock_cost = 0
+idle_style = "bounce"
+victory_style = "dance"
+voice_pitch = 1.4
+quote_attack = "Say cheese!"
+quote_victory = "Best. Day. EVER!"
+quote_defeat = "Detention again..."
+weapon = SubResource("Resource_weapon")
+look = {
+"body": "cat",
+"skin": Color(0.392, 0.710, 0.965, 1.000),
+"outfit": Color(0.937, 0.424, 0.000, 1.000),
+"outfit2": Color(0.902, 0.318, 0.000, 1.000),
+"pants": Color(0.216, 0.278, 0.310, 1.000),
+"boots": Color(0.933, 0.933, 0.933, 1.000),
+"accent": Color(1.000, 1.000, 1.000, 1.000),
+"hair": "",
+"hair_style": "none",
+"beard": "none",
+"beard_color": Color(0.000, 0.000, 0.000, 1.000),
+"headwear": "none",
+"held": "cheese_cannon",
+"cape": "",
+"aura": "",
+"eyes": "normal",
+"markings": "",
+"emblem": ""
+}
