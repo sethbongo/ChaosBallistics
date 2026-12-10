@@ -9,8 +9,6 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
 
-% Every link points at the pushed commit, so the file shown is exactly the graded version.
-\newcommand{\commit}{002b6496bf6f6ab7e629a8f8f5e1ae682ce9a390}
 \newcommand{\repo}{https://github.com/sethbongo/ChaosBallistics}
 \newcommand{\src}[1]{\href{\repo/blob/002b649/#1}{\nolinkurl{#1}}}
 \newcommand{\dir}[1]{\href{\repo/tree/002b649/#1}{\nolinkurl{#1/}}}
@@ -71,20 +69,7 @@ Paper & All sections of the IEEE paper, the references, the figures and the guid
 \bottomrule
 \end{longtable}}
 
-\section*{3. Commits}
-\begin{tabular}{@{}llll@{}}
-\toprule
-Commit & Date & Author & Message \\
-\midrule
-\href{\repo/commit/\commit}{\texttt{002b649}} & 2026-12-01 & Seth Bongo & done (554 files, 20{,}301 lines added) \\
-\bottomrule
-\end{tabular}
-
-Commit link: \url{https://github.com/sethbongo/ChaosBallistics/commit/002b6496bf6f6ab7e629a8f8f5e1ae682ce9a390}
-
-The project was developed on my computer and pushed to GitHub as one commit, so the history shows a single commit instead of weekly ones. As the only member and the only commit author, I wrote every file in that commit.
-
-\section*{4. Size of the work}
+\section*{3. Size of the work}
 \begin{tabular}{@{}lrr@{}}
 \toprule
 Part & Files & Lines \\
@@ -100,19 +85,10 @@ Game data: fighters, arenas, weapons (\texttt{resources}) & 32 & 1{,}522 \\
 
 The test suite was run again on 10 December 2026: 155 passed, 0 failed.
 
-\section*{5. Peer evaluation}
+\section*{4. Peer evaluation}
 The peer evaluation asks each member to rate their teammates. I was the only member of this team, so there was no teammate for me to rate, and no teammate rated me.
 
-\section*{6. Use of AI assistance}
+\section*{5. Use of AI assistance}
 I used an AI coding assistant (Claude Code, Anthropic) for parts of the code, the documentation and the first draft of the paper. I reviewed, tested and edited everything it produced and take responsibility for all of the submitted work. This use is also disclosed in the paper's Acknowledgment and in \src{docs/CREDITS.md}.
-
-\section*{7. Declaration}
-I declare that this log is an accurate account of my contribution to the project.
-
-\vspace{1.2cm}
-\begin{tabular}{@{}l@{}}
-\rule{6cm}{0.4pt} \\
-Seth Laurence B. Bongo \\
-\end{tabular}
 
 \end{document}
