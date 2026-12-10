@@ -13,12 +13,12 @@ Goal: at least **5 players outside the team** play for 15–20 minutes each. The
 
 ## Observation sheet (team)
 
-| Tester | Level | Attempts to clear | Time to clear (min:sec) | Where they got stuck or confused | Quotes said out loud | Bugs seen | Helped? |
-|---|---|---|---|---|---|---|---|
-| T1 | 1 | | | | | | |
-| T1 | 2 | | | | | | |
-| T1 | 3 | | | | | | |
-| T1 | Online | | | | | | |
+| Tester | Level | Cleared? (yes/no) | Attempts to clear | Time to clear (min:sec) | Where they got stuck or confused | Quotes said out loud | Bugs seen | Helped? |
+|---|---|---|---|---|---|---|---|---|
+| T1 | 1 | | | | | | | |
+| T1 | 2 | | | | | | | |
+| T1 | 3 | | | | | | | |
+| T1 | Online | | | | | | | |
 
 Also note: Did they find drag-to-aim without help? Did they discover the mid-air special tap? Did they react to the wind arrow?
 

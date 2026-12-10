@@ -1,0 +1,370 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{positioning,shapes.geometric,arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+
+\lstdefinelanguage{GDScript}{
+  morekeywords={func,var,const,if,elif,else,for,in,return,and,or,not,true,false,extends,int,bool,Dictionary},
+  sensitive=true, morecomment=[l]{\#}, morestring=[b]"}
+\lstset{language=GDScript, basicstyle=\ttfamily\scriptsize, keywordstyle=\bfseries,
+  commentstyle=\itshape, columns=fullflexible, tabsize=2, numbers=left,
+  numberstyle=\tiny, numbersep=4pt, xleftmargin=10pt, frame=tb, breaklines=true,
+  captionpos=b}
+
+\begin{document}
+
+\title{Design and Implementation of \textit{Chaos Ballistics}: A Level-Based Mobile Artillery Game with Offline and Online Multiplayer Built with Open-Source Tools}
+
+\author{\IEEEauthorblockN{Seth Laurence B. Bongo}
+\IEEEauthorblockA{\textit{Full Stack Developer} \\
+BSIT 4C, ITSD 85 -- Special Topics in Software Development \\
+Central Mindanao University \\
+rbongo581@gmail.com}}
+
+\maketitle
+
+\begin{abstract}
+Many student-built mobile games either work only online or offer no reason to keep playing. This paper presents the design and implementation of \textit{Chaos Ballistics}, a turn-based physics artillery game for Android in which the player drags back like a slingshot to aim, reads the wind, and must remember each shot because the game never shows the previous angle or power. The game has a ten-level campaign in which clearing a level unlocks the next and is saved on the device at once; offline play against a computer opponent or a second player on the same phone that works in airplane mode; and an online mode in which two phones on the same Wi-Fi play one match with no dedicated server. It was built by a single developer with Godot~4.7 and only free, open-source tools. Online play uses a deterministic fixed-step simulation: phones exchange only shot inputs, and the host sends an authoritative state snapshot after every shot and alone decides the winner. The implementation was verified with 155 automated checks in nine test suites, end-to-end tests that include a full online match between two separate game processes, and a smoke test on an Android emulator; all ten course requirements are mapped to evidence in the code. The paper also specifies a player evaluation protocol, consisting of a think-aloud playtest, a 17-item five-point feedback form mapped to three research questions, and an observation sheet with completion thresholds. Player results are left to future work. The work shows that a small, free toolchain can deliver a level-based mobile game that works fully offline and online.
+\end{abstract}
+
+\begin{IEEEkeywords}
+mobile game, level design, multiplayer, playtesting, Godot, user experience
+\end{IEEEkeywords}
+
+\section{Introduction}
+Artillery games, in which players take turns launching projectiles at each other across a landscape, are one of the oldest computer game genres. Their core action is a single, readable decision per turn: choose an angle and a power, then watch physics play out. That makes them well suited to phones, where sessions are short, input is a touchscreen, and two people often share one device. The genre also gives a natural difficulty lever: wind, gravity and obstacles can change from one level to the next while the control stays the same.
+
+Two problems shape mobile games built in a classroom setting. First, games need a reason to continue after the first session. Level progression with locked content is a common answer, but whether unlocking actually motivates players is an empirical question \cite{ryan2006,teng2024}. Second, many players have unreliable connectivity, so a game that only works online excludes them, while an online mode that freezes or crashes when the network fails damages trust in the whole product.
+
+\textit{Chaos Ballistics} addresses both. Its ten-level campaign unlocks in order and saves immediately. Every offline mode runs with no network code at all. The online mode connects two phones directly over a local network and tells the player clearly when the other phone cannot be reached. The project was built by one developer with Godot~4.7 \cite{holfeld2024}.
+
+The work is guided by three research questions:
+\begin{itemize}
+\item \textbf{RQ1:} Does the level-unlocking system motivate players to continue?
+\item \textbf{RQ2:} How usable are the offline and online modes on a real phone?
+\item \textbf{RQ3:} Which design changes does playtest feedback lead to, and do they improve retest results?
+\end{itemize}
+This paper reports the design and technical verification that the questions depend on, and specifies how players will answer them. It contains no player results.
+
+Its contributions are:
+\begin{enumerate}
+\item the design of a level-based artillery game whose levels differ by physics rather than by enemy count;
+\item a serverless two-phone online architecture that combines deterministic input replay with host-authoritative snapshots, verified by automated tests;
+\item a ready-to-run player evaluation protocol whose instrument items are mapped to the research questions.
+\end{enumerate}
+
+\section{Related Work}
+\textbf{Progression and motivation.} Self-determination theory explains game enjoyment through the satisfaction of competence, autonomy and relatedness needs; in early studies, perceived competence and autonomy predicted enjoyment and intention to keep playing \cite{ryan2006}. A recent review of 259 HCI games papers warns that the theory is often applied superficially, used to label results rather than to design for specific needs \cite{tyack2024}. This project therefore ties progression to competence explicitly: each level adds one new physical rule, and star ratings reward winning with health to spare. A 2024 study of 546 online-game players identified \emph{achievability}, roughly the sense that game goals can be reached, as a key design element for player need satisfaction; competence and autonomy satisfaction in turn predicted continued play and actual usage \cite{teng2024}. Analysis of three large game data sets found that players enjoy intermediate difficulty most, and enjoy levels most when they show learning progress and match the player's expectations \cite{brandle2025}. Both results are consistent with the flow channel between boredom and anxiety \cite{csikszentmihalyi1990} and with the view that failure is acceptable when players can see why they failed \cite{juul2013}. The no-memory aiming rule in \textit{Chaos Ballistics} builds on that view: a miss is informative because the player can see where it landed.
+
+\textbf{Mobile usability.} Playability heuristics for mobile games separate game usability, mobility and gameplay, and stress short sessions and interruptible play \cite{korhonen2006}. In a comparison of touch and tilt input for mobile games, touch controls gave the best performance and were preferred, and on-screen virtual controls were noted to cover part of the play area \cite{teather2017}. These findings led to the choice of a single drag gesture that can start anywhere on the battlefield instead of fixed virtual sticks.
+
+\textbf{Multiplayer synchronization.} Deterministic lockstep, in which every peer runs the same simulation from the same inputs, made eight-player real-time strategy possible over modems by sending commands rather than unit positions \cite{bettner2001}. It requires bit-exact determinism and is vulnerable to a peer that cheats by waiting for others' moves, which lockstep protocols guard against \cite{baughman2007}. Practitioners therefore pair it with fixed time steps and periodic state correction \cite{fiedler2014}. Recent work proposes an alternative built on conflict-free replicated data types, motivated by the slowdowns that lockstep can cause \cite{bertolotti2025}. Turn-based artillery needs neither: only one player acts at a time, so this project uses lockstep replay of each shot for smooth visuals and lets the host send a full snapshot after the shot, using Godot's built-in ENet multiplayer layer \cite{godotmp}.
+
+\textbf{Playtesting.} The think-aloud method, in which participants say what they are thinking while they use a system, dates to early interface research \cite{lewis1982}. A 2022 variant borrows from game commentary culture so that talking aloud feels natural to players \cite{pellicone2022}. Problem discovery follows diminishing returns, and about five users find most usability problems \cite{nielsen1993}. Fullerton describes iterative, playtest-driven design as the core loop of game development \cite{fullerton2018}.
+
+Unlike the systems above, this work combines a physics-varied level campaign with a serverless online mode on commodity phones. It is built entirely with free tools, and its evaluation plan is tied to explicit usability requirements.
+
+\section{Game Design}
+\textbf{Core mechanic.} Each turn the player touches anywhere on the battlefield and drags back. The drag length sets power (0--100\%) and its direction sets the angle (0--180$^\circ$); releasing fires. While the fighter's signature projectile is in flight, a tap triggers its special ability (e.g., splitting, chain lightning). Two walk buttons let the player move a limited distance per turn. The game does not display the last shot's angle or power, so the player must remember and correct. Explosions dig persistent craters and knock fighters back, so each hit changes the next shot.
+
+\textbf{Goal and win/lose rules.} Each level's goal is shown on a briefing card at level start (e.g., ``Defeat Robin Hood. Watch the wind arrow -- it is strong here.''). The player wins by reducing the opponent to 0~HP; the winner then gets one free ``FINISH THEM'' shot for bonus coins. The player loses at 0~HP, including damage from lava or their own splash. A double knockout counts as a loss in the campaign. Hitboxes are split into head (2$\times$ damage), body (1$\times$) and legs (0.7$\times$).
+
+\textbf{Level plan and difficulty curve.} Table~\ref{tab:levels} lists the ten levels. Each level teaches one new element: it adds a single physical rule, and the computer opponent's skill and health rise in steps.
+
+\begin{table}[!t]
+\caption{Campaign level plan}
+\label{tab:levels}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}c l p{3.55cm} c@{}}
+\toprule
+Lvl & Arena & What is new or harder & AI / HP \\
+\midrule
+1 & School yard & Learn to aim; calm wind; desks block shots & Easy / 80 \\
+2 & Dune Sea & Strong wind (up to 9 units) & Easy / 90 \\
+3 & Magma Peak & Lava burns; blasted cliffs collapse & Normal / 100 \\
+4 & Cell Block C & Steel walls ricochet shots; no wind & Normal / 100 \\
+5 & Coral Deep & Lower gravity and heavy water drag & Normal / 110 \\
+6 & Sunken Atlantis & Currents push shots sideways & Hard / 110 \\
+7 & Neon Jackpot & Slot machines block shots, pay coins & Hard / 115 \\
+8 & Crater Moon & Very low gravity & Hard / 120 \\
+9 & Red Mesa & Reduced gravity, wind and cliffs & Brutal / 125 \\
+10 & Solar Flare & Final boss; heat columns lift shots & Brutal / 140 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Unlocking rule.} Level~1 is open. Clearing level $n$ unlocks level $n{+}1$ and writes the save file before the result screen appears. Stars depend on remaining health: 3 stars for at least 70\% HP, 2 for at least 35\%, and 1 for any win; the best result is kept. Each campaign boss becomes a playable fighter once beaten. In-game coins buy cosmetic trails and skins and two extra fighters. There are no real-money purchases.
+
+\textbf{Modes.} Fig.~\ref{fig:flow} shows the screen flow. The main menu separates \emph{offline} modes (campaign, quick match against the computer at four difficulties, and two-player pass-and-play on one phone) from the \emph{online} mode (two phones, turn-based versus). Online results do not affect campaign unlocking. A failed connection always ends on a message and a return to the menu.
+
+\begin{figure*}[!t]
+\centering
+\begin{minipage}[c]{0.60\textwidth}
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, minimum height=6mm, text width=2.7cm, fill=white},
+  dec/.style={draw, diamond, aspect=2.2, align=center, font=\scriptsize, inner sep=1pt},
+  hl/.style={box, very thick},
+  arr/.style={-{Stealth[length=1.6mm]}, thin},
+  lab/.style={font=\tiny, inner sep=1pt}]
+\node[box] (title) at (0,0) {Title screen};
+\node[box, right=6mm of title] (menu) {Main menu\\(Offline / Online)};
+\node[box, right=6mm of menu, text width=2.2cm] (set) {Settings, Shop,\\How to play, Credits};
+\draw[arr] (title) -- (menu);
+\draw[arr] (menu) -- (set);
+% offline column
+\node[box] (lvl) at (-0.2,-1.3) {Level select\\(locks, stars)};
+\node[box, below=4mm of lvl] (play) {Battle, level $n$\\(goal card, HUD)};
+\node[dec, below=3mm of play] (clr) {Cleared?};
+\node[hl, below=3mm of clr] (unl) {Save + unlock $n{+}1$};
+\node[box, below=4mm of unl] (res) {Result screen\\(Retry / Next / Menu)};
+\draw[arr] (menu.south) |- ++(0,-0.35) -| node[lab, pos=0.25, above] {Offline} (lvl.north);
+\draw[arr] (lvl) -- (play);
+\draw[arr] (play) -- (clr);
+\draw[arr] (clr) -- node[lab, right] {yes} (unl);
+\draw[arr] (unl) -- (res);
+\draw[arr] (clr.west) -| node[lab, pos=0.2, above] {no} ($(res.west)+(-0.3,0)$) -- (res.west);
+\draw[arr] (res.east) -- ++(0.2,0) |- (lvl.east);
+% online column
+\node[box] (lob) at (4.8,-1.3) {Lobby\\(create / join room)};
+\node[dec, below=3mm of lob] (con) {Connected?};
+\node[box, below=3mm of con] (om) {Online battle\\(host is authority)};
+\node[box, below=4mm of om] (ores) {Online result\\(host picks winner)};
+\node[box, below=4mm of ores, very thick, dashed] (err) {Clear error message\\$\rightarrow$ main menu};
+\draw[arr] (menu.south) |- ++(0,-0.35) -| node[lab, pos=0.25, above] {Online} (lob.north);
+\draw[arr] (lob) -- (con);
+\draw[arr] (con) -- node[lab, right] {yes} (om);
+\draw[arr] (om) -- (ores);
+\draw[arr] (con.east) -| node[lab, pos=0.2, above] {no} ($(err.east)+(0.3,0)$) -- (err.east);
+\draw[arr, dashed] (om.west) -- ++(-0.3,0) node[lab, above left] {drop} |- (err.west);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\textwidth}
+\centering
+\includegraphics[width=\linewidth]{../screenshots/level_select.png}\\[1mm]
+\includegraphics[width=\linewidth]{../screenshots/battle_volcano.png}
+\end{minipage}
+\caption{Left: screen flow. Clearing a level unlocks and saves the next one before the result screen; a failed or dropped connection always ends on an error message. Right, top: level select with padlocks and stars. Right, bottom: a battle on Magma Peak (Level~3).}
+\label{fig:flow}
+\end{figure*}
+
+\section{Implementation}
+\textbf{Engine and tools.} The game was built with Godot~4.7.2 (MIT license) in GDScript, using the Compatibility renderer so it runs on low-cost Android phones \cite{godotandroid}. Godot charges no royalties, and its relevance to independent game development has been examined in recent work \cite{holfeld2024}. The game renders at a native $640\times360$ and scales by whole numbers with nearest-neighbor filtering to keep pixel art sharp. All art was produced with the project's own Python pixel-art generator, and all music and effects were synthesized by a Python script and released as CC0. The two fonts use the SIL Open Font License. The code base is about 8{,}500 lines of GDScript in 66 script files, including tests.
+
+\textbf{Structure.} Fig.~\ref{fig:arch} shows the architecture. Seven autoloaded singletons provide global services: the content registry and campaign table (\texttt{GameDB}), saving, match setup, audio, the UI theme, networking (\texttt{Net}), and scene transitions with the Android back gesture. Content is data-driven: 18 fighters, 10 arenas and shared weapons are Godot \texttt{Resource} files, so a new level or fighter needs no code. Simulation state is kept apart from rendering. \texttt{SimWorld} holds terrain heights, fighters and projectiles as plain objects, and scene nodes only display that state. This split makes the physics testable without a screen and lets the computer opponent plan on an invisible copy.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  lay/.style={draw, align=center, font=\scriptsize, text width=4.85cm, minimum height=7mm, fill=white},
+  side/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, text width=2.35cm, minimum height=7mm},
+  arr/.style={{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}, thin}]
+\node[lay] (ui) {\textbf{Scenes and UI}\\menus, level select, battle, HUD, lobby, result};
+\node[lay, below=2mm of ui] (auto) {\textbf{Autoloads}\\GameDB $\cdot$ SaveManager $\cdot$ Session $\cdot$ Audio $\cdot$ UITheme $\cdot$ Net $\cdot$ SceneRouter};
+\node[lay, below=2mm of auto] (sim) {\textbf{Simulation core} (no rendering)\\SimWorld (60\,Hz, 4 substeps) $\cdot$ TurnManager $\cdot$ DamageCalc $\cdot$ AIBrain};
+\node[lay, below=2mm of sim] (data) {\textbf{Data resources} (\texttt{.tres})\\18 fighters $\cdot$ 10 arenas $\cdot$ weapons};
+\node[side, right=4mm of auto, yshift=5mm] (save) {\texttt{user://save.cfg}\\(on device)};
+\node[side, right=4mm of sim, yshift=-2mm] (peer) {Other phone\\ENet :7777\\UDP :7778};
+\draw[arr] (ui) -- (auto); \draw[arr] (auto) -- (sim); \draw[arr] (sim) -- (data);
+\draw[arr] (auto.east |- save) -- (save.west);
+\draw[arr] ($(auto.south east)+(0,0.12)$) -- (peer.north west);
+\end{tikzpicture}
+\caption{Software architecture. Scenes display the state; the simulation core never draws; saving and networking are isolated in two singletons.}
+\label{fig:arch}
+\end{figure}
+
+\textbf{Physics and computer opponent.} \texttt{SimWorld} advances at a fixed 60~Hz with four substeps per frame, applying gravity, wind (22~px/s$^2$ per wind unit), drag, currents, heat lift, bounces and ricochets on a column heightmap that craters deform. Because it never depends on frame time, the same inputs always give the same flight. The computer opponent does not compute shots from a formula: it test-fires candidate shots in a copy of the world and refines power by bisection. It then adds a random aiming error that shrinks with difficulty, from $\pm8^\circ$ and $\pm11\%$ power on Easy to $\pm0.9^\circ$ and $\pm1.5\%$ on Brutal.
+
+\textbf{Saving and unlocking.} Progress is stored with Godot's \texttt{ConfigFile} in the app's private \texttt{user://} folder. It holds the highest unlocked level, the best stars per level, coins, unlocked fighters, cosmetics, statistics and settings, with a format version. Listing~\ref{lst:save} shows the unlock logic. A locked level can never be completed, the next level is unlocked only when the current frontier is cleared, and the file is written before the result screen appears. If the app is closed on the result screen, the unlock is therefore already saved. A missing or corrupted file falls back to a fresh profile instead of crashing.
+
+\begin{lstlisting}[caption={Unlock logic, excerpt from \texttt{save\_manager.gd}.}, label={lst:save}, float=t]
+func complete_level(level: int, stars: int, total_levels: int = -1) -> Dictionary:
+	if total_levels < 0:
+		total_levels = GameDB.level_count()
+	stars = clampi(stars, 1, 3)
+	var result := {"first_clear": not completed_levels.has(level),
+			"unlocked_level": 0, "unlocked_character": ""}
+	if not is_level_unlocked(level) or level > total_levels:
+		result["first_clear"] = false
+		return result   # a locked level can never be completed
+	completed_levels[level] = maxi(stars, int(completed_levels.get(level, 0)))
+	if level >= unlocked_levels and level < total_levels:
+		unlocked_levels = level + 1
+		result["unlocked_level"] = level + 1
+	# [omitted: campaign progress, boss-to-fighter unlock, stats, signal]
+	save_game()
+	return result
+
+func is_level_unlocked(level: int) -> bool:
+	return level >= 1 and level <= unlocked_levels
+\end{lstlisting}
+
+\textbf{Networking and winner authority.} Online play follows Godot's host-and-join model with \texttt{ENetMultiplayerPeer} \cite{godotmp}, and no server is needed. One phone creates a room (ENet on port 7777) and announces it once per second by UDP broadcast on port 7778. The other phone picks it from a list or types the host's IP, since some networks block broadcasts. A join that gets no answer within 6~s ends with ``Cannot reach the host. Check that both phones are on the same Wi-Fi.'' During a match only small events are sent: the start of each turn, the shot inputs (weapon, angle, power, position), the flight frame at which a special is triggered, walking positions, and the result. Both phones then simulate the shot themselves, in the manner of deterministic lockstep \cite{bettner2001,fiedler2014}, so projectiles move smoothly without per-frame position updates. A special is scheduled three frames ahead so that both phones trigger it on the same simulation frame. When the shot settles, the host alone decides what happens next: the next turn, the FINISH THEM shot, or the end of the match. It sends a snapshot of about 2~KB with HP, positions, status effects and terrain heights, and the guest adopts it. Any floating-point drift between devices is therefore corrected every turn, and the guest phone never decides the winner. If either phone disconnects, the other shows ``CONNECTION LOST'' and returns to the menu.
+
+\textbf{Build.} The game is exported as a signed Android APK for ARMv7 and ARM64, locked to landscape, with the Internet, network-state and Wi-Fi multicast permissions that online play and room discovery need.
+
+\section{Technical Verification}
+\textbf{Automated tests.} A headless test runner executes 155 automated checks in nine suites (55 test functions). They cover:
+\begin{itemize}
+\item damage zones and knockback, and hitbox geometry;
+\item projectile physics and determinism;
+\item unlock rules, save round-trips and corrupted-file recovery;
+\item rewards and turn logic;
+\item network snapshots and lockstep equality;
+\item computer-opponent accuracy.
+\end{itemize}
+The progression suite checks that only Level~1 is open at the start, that clearing level $n$ opens $n{+}1$, that a locked level cannot be completed, and that the best stars are kept. The save suite writes progress, wipes memory, reloads, and compares every field. The network suite checks that identical inputs, including the frame of a mid-air special, produce identical worlds, and that an invalid IP address yields an error message rather than a crash. All 155 checks passed on the final build.
+
+\textbf{End-to-end tests.} Three scripted runs exercise the whole game without a person. The first plays a complete computer-versus-computer match through the FINISH THEM phase. The second injects real touch events: a tap on the pause button must not fire, a drag-and-release must fire with the expected angle and power, and a mid-air tap must trigger the special. The third launches two separate game processes that connect over ENet, ready up and play a full online match; both processes must print the same winner and the same final HP.
+
+\textbf{Device smoke test.} The debug APK was installed on an Android~16 emulator. It launched in landscape, detected the network, opened the main menu with a tap, and loaded Level~1 with its goal card. The test exposed one bug: the animated title background swallowed taps. It was fixed by letting touches pass through the background. Testing on two physical phones follows the checklist in Appendix~\ref{app:matrix}.
+
+\textbf{Requirement coverage.} Table~\ref{tab:req} maps each of the ten course requirements to where it is implemented and how it is checked.
+
+\begin{table}[!t]
+\caption{Course requirements and evidence}
+\label{tab:req}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l p{2.5cm} p{4.2cm}@{}}
+\toprule
+Req. & Requirement & Implementation and check \\
+\midrule
+R1 & 5+ levels, each harder & 10 levels, one new rule each (Table~\ref{tab:levels}) \\
+R2 & Goal shown per level & Briefing card at level start \\
+R3 & Win/lose, result screen & Stars, coins; Retry / Next / Menu \\
+R4 & Locked levels & Padlock, disabled button; unlock guard tested \\
+R5 & Progress survives restart & \texttt{ConfigFile} in \texttt{user://}; save suite \\
+R6 & Offline in airplane mode & No network code offline; vs.\ computer, pass-and-play \\
+R7 & Two phones, one match & ENet host/join; two-process test \\
+R8 & Mode select, clear error & Offline/Online menu; 6~s timeout message \\
+R9 & Real phone, one orientation, touch & Landscape APK; drag and tap controls \\
+R10 & Title, pause, sound, readable text & Pause menu with sound toggle; large-text setting \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Planned Player Evaluation}
+The player evaluation is fully specified but had not been conducted when this paper was written. This section gives the protocol so the study can be run and reproduced.
+
+\textbf{Participants.} At least five players who were not involved in the project will be recruited from the student population of Central Mindanao University. Five users are enough to reveal most usability problems \cite{nielsen1993}. Age range and how often each participant plays mobile games will be recorded to describe the sample.
+
+\textbf{Ethics.} Each participant will give informed consent before playing; participants under 18 will also need a parent's or guardian's consent. No names, faces or phone numbers will be recorded. Participants will be identified only by codes (T1, T2, \ldots) in all reports and in the project repository, in line with the Philippine Data Privacy Act of 2012 \cite{ra10173}. All responses will be reported, including low ratings.
+
+\textbf{Procedure.} Each session lasts 15--20 minutes on an Android phone with a fresh install. Participants receive a one-sentence brief: ``Please play as you normally would and say out loud what you are thinking'' \cite{lewis1982,pellicone2022}. Controls and goals are not explained, so the game itself has to teach them. Each participant plays campaign Levels~1--3 offline, then one online match against the developer on a second phone. The developer observes silently and records, per level, whether it was cleared, the number of attempts, the time taken, where the player got stuck, remarks made aloud, bugs, and any help given. Help is given only after more than two minutes stuck.
+
+\textbf{Instrument.} Right after playing, participants complete a feedback form adapted from the course's 15-item form. It has 17 statements, each rated from 1 (strongly disagree) to 5 (strongly agree). Graphics and sound were merged into one item, and three items were added on aiming fairness, character appeal and arena variety, which this genre depends on. Table~\ref{tab:instrument} lists the items and the research question each one informs. The form ends with open questions on enjoyment, confusion, favorite fighter and arena, aiming, difficulty, bugs and suggested improvements, followed by a 1--5 star overall rating.
+
+\begin{table}[!t]
+\caption{Feedback form items and research questions}
+\label{tab:instrument}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}r p{4.6cm} l c@{}}
+\toprule
+\# & Statement & Measure & RQ \\
+\midrule
+1 & The game was fun to play. & Enjoyment & -- \\
+2 & I understood each level's goal without help. & Learning & -- \\
+3 & Drag-to-aim was easy to learn. & Aiming & 2 \\
+4 & Adjusting angle/power felt fair. & Aiming & -- \\
+5 & Each level was harder, but fair. & Difficulty & 1 \\
+6 & Unlocking made me want to keep playing. & Motivation & 1 \\
+7 & The result screen showed how I did. & UI clarity & -- \\
+8 & Text and buttons were easy to read and tap. & UI clarity & 2 \\
+9 & The characters were appealing. & Appeal & -- \\
+10 & The arenas changed how I played. & Variety & -- \\
+11 & Offline mode worked smoothly. & Offline & 2 \\
+12 & Joining an online match was easy. & Online & 2 \\
+13 & The online match felt responsive. & Online & 2 \\
+14 & Graphics, sound and effects fit the game. & Polish & -- \\
+15 & The game ran without crashes or freezes. & Stability & 2 \\
+16 & I would play this game again. & Replay & 1 \\
+17 & I would recommend it to a friend. & Satisfaction & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Analysis plan.} For each item the mean ($M$), standard deviation ($SD$) and $n$ will be reported. Means are read with the scale 4.20--5.00 strongly agree, 3.40--4.19 agree, 2.60--3.39 neutral, 1.80--2.59 disagree and 1.00--1.79 strongly disagree; any item below 3.50 is a problem area. For each level, the completion rate (cleared $\div$ attempted) and mean attempts will be computed. A level cleared by fewer than 60\% of players, or taking more than four attempts on average, is treated as too hard. Open answers will be grouped into themes (controls, difficulty, clarity, bugs, online, art and sound, characters) and counted. Issues will be ranked by severity and number of reports; the top issues will be fixed and retested with at least two new players. The research questions will be answered as follows:
+\begin{itemize}
+\item \textbf{RQ1:} items 5, 6 and 16, together with completion rates;
+\item \textbf{RQ2:} items 3, 8, 11, 12, 13 and 15;
+\item \textbf{RQ3:} the action plan and the retest results.
+\end{itemize}
+All observation sheets, forms and the action plan will be stored anonymized in the project repository.
+
+\section{Discussion}
+\textbf{RQ1 (motivation from unlocking).} The design applies the literature directly. Each level changes exactly one physical rule, so success should feel reachable \cite{teng2024}, and difficulty rises in small steps toward the intermediate range that players enjoy most \cite{brandle2025}. Unlocking is immediate and visible: a padlock opens and the save happens before the result screen, and beaten bosses become playable fighters. Whether this motivates players to continue cannot be settled without player data; the planned measures are items 5, 6 and 16 and the completion rates for Levels~1--3.
+
+\textbf{RQ2 (usability on a phone).} Several usability risks are already covered by tests:
+\begin{itemize}
+\item the injected-touch test confirms that drag, release and the mid-air tap behave as designed and that a tap on the pause button cannot fire a shot;
+\item the save suite confirms that progress survives a restart;
+\item the network tests confirm that a bad address or an unreachable host produces a message, not a crash.
+\end{itemize}
+Because each phone simulates shots locally and only inputs cross the network, flights are designed to look the same on both phones and not to depend on per-frame network delivery, an advantage of input-based synchronization noted in prior work \cite{bettner2001}. The deliberate no-memory aiming rule is the largest open risk. It follows the view that informative failure is acceptable \cite{juul2013}, but new players may find it frustrating. A short trajectory guide (adjustable in Settings) and a Level~1 hint were added as mitigations. Mobile heuristics \cite{korhonen2006} and touch-control findings \cite{teather2017} suggest the single drag gesture should be easy to learn, but only the planned playtest (items 3, 8, 11--13 and 15) and the phone checklist can confirm usability on real devices.
+
+\textbf{RQ3 (changes from feedback).} Development-time testing already produced one design change: the emulator smoke test revealed that the animated title background swallowed taps, which was fixed. Changes driven by player feedback, and their effect on retest results, will come from the action plan in the planned study.
+
+\textbf{Limitations.} This paper reports no player data, so none of the research questions is answered empirically yet. Device testing was limited to an emulator, so the two-phone checklist remains to be completed. Only Android was targeted, and online play works only on a local network; the internet matchmaking option (e.g., a Nakama server) was not built. The automated network test ran two processes on one computer, which does not reproduce Wi-Fi latency or packet loss. Finally, the game was designed, built and tested by a single developer, who will also observe the playtest, which may bias the observations.
+
+\section{Conclusion and Future Work}
+\textit{Chaos Ballistics} shows that one developer using only free, open-source tools can build a level-based mobile game that works fully offline and online. In automated two-process tests, deterministic input replay combined with host-authoritative snapshots kept both game instances in agreement on every match result without a server. The immediate next step is to run the specified playtest with at least five players and the two-phone checklist, then answer the three research questions with data. Further work includes internet matchmaking with a self-hosted server, an iOS build, accessibility options such as a color-blind palette, and a larger study with a delayed retention measure.
+
+\section*{Acknowledgment}
+The author thanks the ITSD~85 instructor for guidance. Parts of the game code, the project documentation and the first draft of this paper were produced with the help of an AI coding assistant (Claude Code, Anthropic). The author reviewed, tested and edited all of this material and is responsible for the final work.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\clearpage
+\onecolumn
+\appendices
+\section{Answers to the Guide Questions}
+\label{app:guide}
+\textbf{1. How does the unlocking system decide which levels are open, and where is it stored?} \texttt{SaveManager} keeps the highest unlocked level number. A level is open if its number is between 1 and that value (Listing~\ref{lst:save}). Clearing the highest open level increases the value by one and saves at once to \texttt{user://save.cfg}, a \texttt{ConfigFile} in the app's private storage on the phone. The best stars per level, coins, fighters and settings are stored in the same file.
+
+\textbf{2. What happens if the connection drops mid-match?} ENet reports the disconnect to the \texttt{Net} singleton. The remaining phone shows a ``CONNECTION LOST'' dialog (or ``The host closed the room or lost connection'' on the guest) and returns to the main menu. It does not freeze or crash, and the online result is not recorded. Joining with Wi-Fi off, or to an unreachable host, ends with an explanatory message after at most 6~s.
+
+\textbf{3. Why should the host decide the winner?} If each phone decided for itself, a small floating-point difference or a modified client could make the two phones disagree, or let one player claim a win. With one authority, the host, there is exactly one result. Its snapshot after every shot also corrects any drift, so both screens always show the same HP and terrain.
+
+\textbf{4. Which playtest finding surprised the developer most, and what changed because of it?} The player playtest had not been run when this paper was written, so there is no player finding yet. The most surprising finding from development testing was that the title screen ignored every tap on Android, although it worked with a mouse on the computer: the full-screen animated background was swallowing the touches. The background was changed to let touches pass through, and the title screen now listens for input directly.
+
+\textbf{5. Which statement scored lowest, and what would be done with one more week?} No ratings have been collected yet. With one more week, the developer would run the specified playtest with at least five players and complete the two-phone checklist. Item 4 (fairness of the no-memory aiming rule) is the statement most likely to score low. If it does, the planned response is to lengthen the default trajectory guide on the first three levels and add a short aiming tutorial.
+
+\textbf{6. Android versus iOS.} Android was chosen because it needs only a Windows computer, a free JDK and the Android SDK. An APK can be copied to any number of phones and installed without a developer account. iOS would have required a Mac and Xcode, and free-account builds stop opening after seven days. The cost was handling Android-specific details: the back gesture, network permissions (\texttt{INTERNET}, \texttt{ACCESS\_NETWORK\_STATE}, Wi-Fi multicast for room discovery) and differences between devices.
+
+\section{Device Test Checklist}
+\label{app:matrix}
+Each test is run on two physical Android phones with different screen sizes or Android versions.
+\begin{center}\small
+\begin{tabular}{@{}p{7.6cm} p{8.2cm}@{}}
+\toprule
+Test & Expected result \\
+\midrule
+App installs and opens & Title screen appears in landscape \\
+Layout fits the screen & Nothing cut off by the notch or rounded corners \\
+Touch controls & Drag-to-aim, mid-air tap and walk buttons respond \\
+Progress after force-close & Clear Level 2, force-close, reopen: Level 3 still unlocked \\
+Airplane mode & Campaign, quick match and local two-player all playable \\
+Wi-Fi off, choose Online & Menu shows OFFLINE MODE; online screen shows a message, not a crash \\
+Online match on the two phones & Match completes; the same result appears on both phones \\
+Wi-Fi turned off mid-match & The other phone shows CONNECTION LOST and returns to the menu \\
+Frame rate & No visible stutter during play \\
+Battery and heat & Acceptable after 10 minutes of play \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

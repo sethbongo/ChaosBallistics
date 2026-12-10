@@ -17,3 +17,11 @@ ITSD 85 Lab*.pdf
 
 # Art review previews (generated, not shipped)
 tools/pixel_art/_preview/
+
+# LaTeX build files for docs/paper (the PDF is copied to docs/paper.pdf)
+docs/paper/*.aux
+docs/paper/*.bbl
+docs/paper/*.blg
+docs/paper/*.log
+docs/paper/*.out
+docs/paper/paper.pdf

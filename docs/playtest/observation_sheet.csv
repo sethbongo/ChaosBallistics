@@ -1,5 +1,5 @@
-tester,level,attempts,time_mmss,stuck_or_confused,quotes,bugs,helped
-T1,1,,,,,,
-T1,2,,,,,,
-T1,3,,,,,,
-T1,online,,,,,,
+tester,level,cleared,attempts,time_mmss,stuck_or_confused,quotes,bugs,helped
+T1,1,,,,,,,
+T1,2,,,,,,,
+T1,3,,,,,,,
+T1,online,,,,,,,

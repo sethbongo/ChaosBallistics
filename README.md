@@ -175,4 +175,4 @@ See [docs/CREDITS.md](docs/CREDITS.md). Short version: the engine is Godot (MIT)
 
 ## Paper
 
-_Link to `docs/paper.pdf`._
+[docs/paper.pdf](docs/paper.pdf) (IEEE format). The source and build steps are in [docs/paper/](docs/paper/).

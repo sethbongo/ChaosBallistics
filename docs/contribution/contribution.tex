@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+% Every link points at the pushed commit, so the file shown is exactly the graded version.
+\newcommand{\commit}{002b6496bf6f6ab7e629a8f8f5e1ae682ce9a390}
+\newcommand{\repo}{https://github.com/sethbongo/ChaosBallistics}
+\newcommand{\src}[1]{\href{\repo/blob/002b649/#1}{\nolinkurl{#1}}}
+\newcommand{\dir}[1]{\href{\repo/tree/002b649/#1}{\nolinkurl{#1/}}}
+
+\begin{document}
+
+{\Large\bfseries Individual Contribution Log}\\[2pt]
+ITSD 85 Lab: Mobile Game with Level Progression and Offline/Online Multiplayer
+
+\begin{tabular}{@{}ll@{}}
+Student & Seth Laurence B. Bongo \\
+Role & Full Stack Developer (sole team member) \\
+Section & BSIT 4C \\
+School & Central Mindanao University \\
+Project & \textit{Chaos Ballistics}, a turn-based physics artillery game for Android \\
+Repository & \url{https://github.com/sethbongo/ChaosBallistics} \\
+\end{tabular}
+
+\section*{1. Summary}
+I worked on this project alone, so I built every part of it:
+\begin{itemize}
+\item the game design document;
+\item all gameplay, level, saving, offline and online multiplayer code;
+\item the user interface;
+\item the tools that generate the art and audio;
+\item the automated tests;
+\item the Android build;
+\item the documentation and the paper.
+\end{itemize}
+The table in Section 2 lists each part with links to the files in my commit, so every item can be checked against the code.
+
+\section*{2. Contributions and evidence}
+Links point to the files as they are in commit \texttt{002b649}.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{7.0cm} >{\raggedright\arraybackslash}p{5.6cm}@{}}
+\toprule
+Area & What I built & Evidence \\
+\midrule
+\endhead
+Game design & One-page GDD: pitch, rules, win/lose conditions, 10-level plan, unlocking rule, modes, risks & \src{docs/GDD.md} \\
+Core gameplay & Drag-to-aim slingshot control, turns and timer, walking, head/body/leg damage zones, knockback, mid-air specials, FINISH THEM phase & \src{scripts/gameplay/battle.gd}, \src{scripts/gameplay/turn_manager.gd}, \src{scripts/gameplay/damage_calc.gd} \\
+Physics and terrain & Deterministic 60\,Hz physics with wind, drag, currents, heat lift and ricochets; destructible heightmap terrain; obstacles & \src{scripts/gameplay/sim_world.gd}, \dir{scripts/terrain} \\
+Levels (R1, R2) & 10 campaign levels and 10 arenas, each adding one new mechanic, with a goal card at level start & \src{scripts/core/game_db.gd}, \dir{resources/arenas} \\
+Fighters and weapons & 18 fighters with signature weapons and specials, plus shared weapons & \dir{resources/characters}, \dir{resources/weapons}, \dir{scripts/characters} \\
+Computer opponent & AI that test-fires shots in a copy of the simulation, with four difficulty levels & \src{scripts/gameplay/ai_brain.gd} \\
+Progression and saving (R3--R5) & Level locking, stars, saving to \texttt{user://save.cfg} before the result screen, recovery from a corrupted save, result screen with Retry/Next/Menu & \src{scripts/save/save_manager.gd}, \src{scripts/ui/level_select.gd}, \src{scripts/ui/result_screen.gd} \\
+Offline modes (R6) & Campaign, quick match against the computer, two players on one phone; no network code runs offline & \src{scripts/ui/quick_match.gd}, \src{scripts/core/session.gd} \\
+Online multiplayer (R7, R8) & ENet host/join, LAN room discovery, lobby, synchronized turns, host-authoritative snapshots, disconnect and error handling & \src{scripts/networking/net_manager.gd}, \src{scripts/ui/lobby_screen.gd}, \src{docs/MULTIPLAYER.md} \\
+User interface (R9, R10) & Title, main menu, level select, character select, HUD, pause menu, settings (sound, large text), shop, how to play, credits; Android back gesture & \dir{scripts/ui}, \dir{scenes/menus}, \src{scripts/core/scene_router.gd} \\
+Art & Pixel-art generator and all sprites: 18 fighter sheets and portraits, 10 stages, projectiles, effects, UI & \dir{tools/pixel_art}, \dir{assets/characters}, \dir{assets/terrain} \\
+Audio & Synthesizer for all sound effects and five music tracks; audio manager with volume, crossfades and ducking & \src{tools/gen_audio.py}, \src{scripts/core/audio_manager.gd} \\
+Effects & Explosions, particles, screen shake, hit flash and palette shader & \src{scripts/effects/fx_layer.gd}, \src{assets/shaders/fighter.gdshader} \\
+Testing & 155 automated checks in nine suites; end-to-end tests for an AI match, touch input and a two-process online match & \dir{tests}, \src{docs/TESTING.md} \\
+Android build & Export preset: landscape, ARMv7 and ARM64, network permissions & \src{export_presets.cfg} \\
+Documentation & README, credits and licenses, playtest kit and forms & \src{README.md}, \src{docs/CREDITS.md}, \src{docs/PLAYTEST.md} \\
+Paper & All sections of the IEEE paper, the references, the figures and the guide-question answers & \texttt{docs/paper/} and \texttt{docs/paper.pdf} (written after commit \texttt{002b649}) \\
+\bottomrule
+\end{longtable}}
+
+\section*{3. Commits}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Commit & Date & Author & Message \\
+\midrule
+\href{\repo/commit/\commit}{\texttt{002b649}} & 2026-12-01 & Seth Bongo & done (554 files, 20{,}301 lines added) \\
+\bottomrule
+\end{tabular}
+
+Commit link: \url{https://github.com/sethbongo/ChaosBallistics/commit/002b6496bf6f6ab7e629a8f8f5e1ae682ce9a390}
+
+The project was developed on my computer and pushed to GitHub as one commit, so the history shows a single commit instead of weekly ones. As the only member and the only commit author, I wrote every file in that commit.
+
+\section*{4. Size of the work}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Part & Files & Lines \\
+\midrule
+Gameplay, physics, terrain, characters, AI & 19 & 3{,}135 \\
+User interface (\texttt{scripts/ui}) & 23 & 2{,}888 \\
+Core, data, saving, networking, effects & 11 & 1{,}620 \\
+Automated tests (\texttt{tests}) & 15 & 853 \\
+Art and audio generators (\texttt{tools}) & 7 & 2{,}915 \\
+Game data: fighters, arenas, weapons (\texttt{resources}) & 32 & 1{,}522 \\
+\bottomrule
+\end{tabular}
+
+The test suite was run again on 10 December 2026: 155 passed, 0 failed.
+
+\section*{5. Peer evaluation}
+The peer evaluation asks each member to rate their teammates. I was the only member of this team, so there was no teammate for me to rate, and no teammate rated me.
+
+\section*{6. Use of AI assistance}
+I used an AI coding assistant (Claude Code, Anthropic) for parts of the code, the documentation and the first draft of the paper. I reviewed, tested and edited everything it produced and take responsibility for all of the submitted work. This use is also disclosed in the paper's Acknowledgment and in \src{docs/CREDITS.md}.
+
+\section*{7. Declaration}
+I declare that this log is an accurate account of my contribution to the project.
+
+\vspace{1.2cm}
+\begin{tabular}{@{}l@{}}
+\rule{6cm}{0.4pt} \\
+Seth Laurence B. Bongo \\
+\end{tabular}
+
+\end{document}
